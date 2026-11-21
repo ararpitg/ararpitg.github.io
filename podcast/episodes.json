@@ -18,7 +18,7 @@
       "number": 1,
       "title": "In Conversation with Michelle Caswell: Community Archives, SAADA, and Liberatory Memory Work",
       "date": "",
-      "audio": "",
+      "audio": "https://arpitgaind.com/podcast/audio/ep01-caswell.mp3",
       "description": "Arpit Gaind speaks with Michelle Caswell, Professor of Archival Studies at UCLA, about community archives, co-founding SAADA, and the move from representation to liberation. Recorded March 2022.",
       "notes": "In this conversation, Arpit Gaind speaks with Michelle Caswell, Professor of Archival Studies in UCLA's Department of Information Studies and director of the Community Archives Lab. Caswell traces her path from religious studies into archival studies, explains how archival studies differs from library and information studies, and describes the Lab's work with independent, identity-based community archives. She reflects on co-founding the South Asian American Digital Archive (SAADA) in 2008, on working as an outsider to the communities these archives serve, on the argument of Urgent Archives that representation must lead to liberation, on what digitization does and does not make possible, and on mutual aid as the future of community archives.\n\nA note on timing: this conversation was recorded in March 2022. Professor Caswell's work, and the field around it, have continued to move since then, so please listen to it as a record of where these questions stood at that moment.",
       "chapters": [
@@ -85,7 +85,9 @@
       "image": "https://arpitgaind.com/podcast/art/ep01-caswell.jpg",
       "transcript": "https://arpitgaind.com/podcast/transcripts/ep01-caswell.txt",
       "captions": "https://arpitgaind.com/podcast/transcripts/ep01-caswell.srt",
-      "youtube": ""
+      "youtube": "",
+      "bytes": 30092190,
+      "seconds": 2978
     }
   ]
 }

@@ -1,10 +1,11 @@
 """Build the podcast RSS feed (podcast/feed.xml) from podcast/episodes.json.
 
 Adding an episode:
-  1. Upload the MP3 to Bunny Storage and copy its public URL.
+  1. Put the MP3 in podcast/audio/ (served from https://arpitgaind.com/podcast/audio/...),
+     or upload it to another host and copy its public URL.
   2. Add an entry to "episodes" in podcast/episodes.json, newest last:
        {"title": "...", "description": "...", "date": "2026-11-01",
-        "audio": "https://<your-zone>.b-cdn.net/podcast/ep01.mp3", "number": 1}
+        "audio": "https://arpitgaind.com/podcast/audio/ep02-name.mp3", "number": 2}
      Optional: "notes" (long description), "chapters" ([[seconds, title], ...]), "links",
      "credits", "image" (square episode art), "transcript" (.txt), "captions" (.srt), "youtube".
      An episode with an empty "audio" or "date" is a draft: it stays off the site and out of the feed.
