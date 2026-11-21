@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:podcast="https://podcastindex.org/namespace/1.0">
+  <channel>
+    <title>Ways of Seeing: Conversations</title>
+    <link>https://arpitgaind.com/film.html#podcast</link>
+    <atom:link href="https://arpitgaind.com/podcast/feed.xml" rel="self" type="application/rss+xml"/>
+    <language>en</language>
+    <description>Conversations on archives, South Asia, and Indigenous media, hosted by Arpit Gaind, a doctoral candidate in World Arts and Cultures at UCLA. A companion to Ways of Seeing, an Adivasi media archive (waysofseeing.in), the series talks with scholars, archivists, and media makers about who keeps the record, and on whose terms.</description>
+    <itunes:summary>Conversations on archives, South Asia, and Indigenous media, hosted by Arpit Gaind, a doctoral candidate in World Arts and Cultures at UCLA. A companion to Ways of Seeing, an Adivasi media archive (waysofseeing.in), the series talks with scholars, archivists, and media makers about who keeps the record, and on whose terms.</itunes:summary>
+    <itunes:author>Arpit Gaind</itunes:author>
+    <itunes:owner>
+      <itunes:name>Arpit Gaind</itunes:name>
+      <itunes:email>contact@arpitgaind.com</itunes:email>
+    </itunes:owner>
+    <itunes:image href="https://arpitgaind.com/podcast/art/series-cover.jpg"/>
+    <itunes:category text="Society &amp; Culture">
+      <itunes:category text="Documentary"/>
+    </itunes:category>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:type>episodic</itunes:type>
+    <item>
+      <title>In Conversation with Michelle Caswell: Community Archives, SAADA, and Liberatory Memory Work</title>
+      <description>In this conversation, Arpit Gaind speaks with Michelle Caswell, Professor of Archival Studies in UCLA's Department of Information Studies and director of the Community Archives Lab. Caswell traces her path from religious studies into archival studies, explains how archival studies differs from library and information studies, and describes the Lab's work with independent, identity-based community archives. She reflects on co-founding the South Asian American Digital Archive (SAADA) in 2008, on working as an outsider to the communities these archives serve, on the argument of Urgent Archives that representation must lead to liberation, on what digitization does and does not make possible, and on mutual aid as the future of community archives.
+
+A note on timing: this conversation was recorded in March 2022. Professor Caswell's work, and the field around it, have continued to move since then, so please listen to it as a record of where these questions stood at that moment.
+
+Chapters
+00:00 Introduction
+01:25 Caswell's path into archival studies
+07:55 Library, information, and archival studies
+12:19 A changing field and its social-justice turn
+14:17 Practice and the Community Archives Lab
+21:03 Community-based and community-driven archives
+24:08 Founding SAADA
+30:00 Positionality: working as an outsider
+34:30 Urgent Archives: from representation to liberation
+40:09 Digital and physical archives
+44:28 The future: mutual aid among community archives
+48:02 Closing
+
+Mentioned
+UCLA Community Archives Lab: https://communityarchiveslab.ucla.edu/
+South Asian American Digital Archive (SAADA): https://www.saada.org
+
+Host and producer: Arpit Gaind. Guest: Michelle Caswell. Music: original theme composed for this episode (FluidR3 GM soundfont, MIT licence). Images courtesy of Michelle Caswell and the UCLA Community Archives Lab.
+
+Transcript: https://arpitgaind.com/podcast/transcripts/ep01-caswell.txt</description>
+      <itunes:summary>Arpit Gaind speaks with Michelle Caswell, Professor of Archival Studies at UCLA, about community archives, co-founding SAADA, and the move from representation to liberation. Recorded March 2022.</itunes:summary>
+      <itunes:image href="https://arpitgaind.com/podcast/art/ep01-caswell.jpg"/>
+      <podcast:transcript url="https://arpitgaind.com/podcast/transcripts/ep01-caswell.srt" type="application/srt" language="en" rel="captions"/>
+      <podcast:transcript url="https://arpitgaind.com/podcast/transcripts/ep01-caswell.txt" type="text/plain" language="en"/>
+      <pubDate>Sat, 21 Nov 2026 12:00:00 +0000</pubDate>
+      <enclosure url="https://arpitgaind.com/podcast/audio/ep01-caswell.mp3" length="30092190" type="audio/mpeg"/>
+      <guid isPermaLink="false">https://arpitgaind.com/podcast/audio/ep01-caswell.mp3</guid>
+      <itunes:duration>00:49:38</itunes:duration>
+      <itunes:episode>1</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+  </channel>
+</rss>
