@@ -1496,7 +1496,11 @@ main.about .about-text h2 { margin-top: 0; padding-top: 0; border-top: 0; }
 .podcast-chapters button { font: inherit; font-variant-numeric: tabular-nums; color: var(--accent); background: none;
   border: 0; padding: 0; cursor: pointer; min-width: 3.4em; text-align: left; flex: none; }
 .podcast-chapters button:hover { text-decoration: underline; }
-@media (max-width: 560px) { .podcast-art { width: 88px; height: 88px; } }
+.podcast-video::after { left: 84%; top: 66%; } /* in the open space, clear of the face and the title */
+@media (max-width: 560px) {
+  .podcast-art { width: 88px; height: 88px; }
+  .podcast-video::after { width: 44px; height: 44px; margin: -22px 0 0 -22px; background-size: 18px 18px; top: 68%; }
+}
 
 /* The palette is designed as one scheme; ask browsers not to auto-darken it */
 :root { color-scheme: light only; }

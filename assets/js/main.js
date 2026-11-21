@@ -159,6 +159,23 @@
     link.parentNode.replaceChild(box, link);
   });
 
+  /* ---------- Videos on YouTube or Vimeo (podcast episodes): click a still to play it in place ---------- */
+  document.addEventListener("click", function (e) {
+    var link = e.target.closest ? e.target.closest("a[data-embed]") : null;
+    if (!link) return;
+    e.preventDefault();
+    var box = document.createElement("div");
+    box.className = "film-embed";
+    var frame = document.createElement("iframe");
+    frame.src = link.getAttribute("data-embed");
+    frame.title = link.getAttribute("aria-label") || "Video player";
+    frame.setAttribute("allow", "autoplay; encrypted-media; picture-in-picture; fullscreen");
+    frame.setAttribute("allowfullscreen", "");
+    frame.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+    box.appendChild(frame);
+    link.parentNode.replaceChild(box, link);
+  });
+
   /* ---------- Videos hosted as a plain MP4 elsewhere (e.g. UCLA): click a still to play it in place ---------- */
   document.addEventListener("click", function (e) {
     var link = e.target.closest ? e.target.closest("a[data-mp4]") : null;

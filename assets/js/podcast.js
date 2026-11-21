@@ -17,6 +17,17 @@
     var mm = (h && m < 10 ? "0" : "") + m, ss = (sec < 10 ? "0" : "") + sec;
     return (h ? h + ":" : "") + mm + ":" + ss;
   }
+  /* A YouTube or Vimeo page URL, turned into its player URL (null if it is neither) */
+  function embedUrl(url) {
+    var m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/);
+    if (m) return { src: "https://www.youtube-nocookie.com/embed/" + m[1] + "?autoplay=1&rel=0", site: "YouTube" };
+    m = url.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/([0-9a-f]+))?(?:.*[?&]h=([0-9a-f]+))?/);
+    if (m) {
+      var h = m[2] || m[3];
+      return { src: "https://player.vimeo.com/video/" + m[1] + "?autoplay=1&dnt=1" + (h ? "&h=" + h : ""), site: "Vimeo" };
+    }
+    return null;
+  }
   function link(href, text) {
     var a = el("a", null, text);
     a.href = href;
@@ -36,7 +47,8 @@
       eps.forEach(function (ep) {
         var item = el("article", "podcast-episode");
         item.id = "episode-" + (ep.number || ep.date);
-        if (ep.image) {
+        var video = ep.video ? embedUrl(ep.video) : null;
+        if (ep.image && !video) {
           var img = el("img", "podcast-art");
           img.src = ep.image; img.alt = ""; img.loading = "lazy";
           item.appendChild(img);
@@ -52,6 +64,18 @@
         }
         var audio = el("audio");
         audio.controls = true; audio.preload = "none"; audio.src = ep.audio;
+        if (video) {
+          var thumb = el("a", "film-thumb podcast-video");
+          thumb.href = ep.video;
+          thumb.setAttribute("data-embed", video.src);
+          thumb.setAttribute("aria-label", "Play the video of " + ep.title);
+          var still = el("img");
+          still.src = ep.video_still || ep.image || ""; still.alt = ""; still.loading = "lazy";
+          thumb.appendChild(still);
+          thumb.addEventListener("click", function () { audio.pause(); });
+          item.appendChild(thumb);
+          item.appendChild(el("p", "film-access", "Click the still to watch here, or listen below."));
+        }
         item.appendChild(audio);
         if (ep.chapters && ep.chapters.length) {
           var det = el("details", "podcast-chapters");
@@ -68,11 +92,11 @@
           det.appendChild(ol); item.appendChild(det);
         }
         var more = el("p", "podcast-links");
-        [["transcript", "Transcript"], ["youtube", "Watch on YouTube"]].forEach(function (k) {
-          if (!ep[k[0]]) return;
+        if (ep.transcript) more.appendChild(link(ep.transcript, "Transcript"));
+        if (video) {
           if (more.childNodes.length) more.appendChild(document.createTextNode(" · "));
-          more.appendChild(link(ep[k[0]], k[1]));
-        });
+          more.appendChild(link(ep.video, "Watch on " + video.site));
+        }
         (ep.links || []).forEach(function (l) {
           if (more.childNodes.length) more.appendChild(document.createTextNode(" · "));
           more.appendChild(link(l[1], l[0]));

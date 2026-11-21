@@ -85,9 +85,10 @@
       "image": "https://arpitgaind.com/podcast/art/ep01-caswell.jpg",
       "transcript": "https://arpitgaind.com/podcast/transcripts/ep01-caswell.txt",
       "captions": "https://arpitgaind.com/podcast/transcripts/ep01-caswell.srt",
-      "youtube": "",
       "bytes": 30092190,
-      "seconds": 2978
+      "seconds": 2978,
+      "video": "https://vimeo.com/1248973974",
+      "video_still": "https://arpitgaind.com/podcast/art/ep01-caswell-video.jpg"
     }
   ]
 }

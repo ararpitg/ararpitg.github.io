@@ -7,7 +7,8 @@ Adding an episode:
        {"title": "...", "description": "...", "date": "2026-11-01",
         "audio": "https://arpitgaind.com/podcast/audio/ep02-name.mp3", "number": 2}
      Optional: "notes" (long description), "chapters" ([[seconds, title], ...]), "links",
-     "credits", "image" (square episode art), "transcript" (.txt), "captions" (.srt), "youtube".
+     "credits", "image" (square episode art), "transcript" (.txt), "captions" (.srt), "video" (a YouTube or Vimeo page URL,
+     embedded on the site) with "video_still" (16:9 image shown before it plays).
      An episode with an empty "audio" or "date" is a draft: it stays off the site and out of the feed.
   3. Run:  python3 _tools/podcast.py
      It measures the file size and duration from the URL, fills them in, and writes the feed.
