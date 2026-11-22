@@ -17,8 +17,10 @@
     var mm = (h && m < 10 ? "0" : "") + m, ss = (sec < 10 ? "0" : "") + sec;
     return (h ? h + ":" : "") + mm + ":" + ss;
   }
-  /* A YouTube or Vimeo page URL, turned into its player URL (null if it is neither) */
+  /* A Bunny Stream, YouTube or Vimeo page URL, turned into its player URL (null if it is none of these) */
   function embedUrl(url) {
+    var b = url.match(/mediadelivery\.net\/(?:play|embed)\/(\d+)\/([0-9a-f-]{36})/);
+    if (b) return { src: "https://iframe.mediadelivery.net/embed/" + b[1] + "/" + b[2] + "?autoplay=true&preload=true&responsive=true", site: "Bunny" };
     var m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/);
     if (m) return { src: "https://www.youtube-nocookie.com/embed/" + m[1] + "?autoplay=1&rel=0", site: "YouTube" };
     m = url.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/([0-9a-f]+))?(?:.*[?&]h=([0-9a-f]+))?/);
@@ -63,7 +65,11 @@
           item.appendChild(el("p", "podcast-note", ep.notes.split("\n\n").slice(1).join(" ")));
         }
         var audio = el("audio");
-        audio.controls = true; audio.preload = "none"; audio.src = ep.audio;
+        audio.controls = true; audio.preload = "none"; audio.src = ep.stream_audio || ep.audio;
+        /* If the streaming copy cannot be reached, fall back to the copy the feed uses */
+        if (ep.stream_audio) audio.addEventListener("error", function fallback() {
+          audio.removeEventListener("error", fallback); audio.src = ep.audio;
+        });
         if (video) {
           var thumb = el("a", "film-thumb podcast-video");
           thumb.href = ep.video;
@@ -93,7 +99,7 @@
         }
         var more = el("p", "podcast-links");
         if (ep.transcript) more.appendChild(link(ep.transcript, "Transcript"));
-        if (video) {
+        if (video && video.site !== "Bunny") {
           if (more.childNodes.length) more.appendChild(document.createTextNode(" · "));
           more.appendChild(link(ep.video, "Watch on " + video.site));
         }
